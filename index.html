@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071827" />
+    <meta name="description" content="Follow Santa's Christmas Eve journey around the world." />
+    <title>Northstar — Santa Tracker</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Northstar home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>NORTHSTAR<span class="brand-period">.</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="nav-active" href="#tracker">Tracker</a>
+          <a href="#journey">Journey</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="live-pill"><span class="live-dot"></span><span id="live-label">LIVE TRACKING</span></div>
+      </header>
+
+      <main>
+        <section class="intro" id="tracker">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> CHRISTMAS EVE · DECEMBER 24</p>
+            <h1>The most<br />wonderful <em>flight.</em></h1>
+            <p class="intro-subtitle">One night. One sleigh. A world of wonder.<br class="desktop-break" /> Follow Santa's journey as it unfolds.</p>
+          </div>
+          <div class="arrival-card">
+            <div class="arrival-icon" aria-hidden="true">✦</div>
+            <div>
+              <span class="arrival-label">SANTA IS ON HIS WAY</span>
+              <span class="arrival-value" id="arrival-status">Making his rounds</span>
+            </div>
+            <span class="arrival-arrow" aria-hidden="true">↗</span>
+          </div>
+        </section>
+
+        <section class="tracker-grid" aria-label="Live Santa tracker">
+          <div class="map-card">
+            <div class="map-topline">
+              <div>
+                <p class="card-kicker">THE WORLD, TONIGHT</p>
+                <h2>Santa's flight path</h2>
+              </div>
+              <button class="map-mode" id="map-mode" type="button" aria-pressed="true">
+                <span class="mode-dot"></span><span id="mode-label">LIVE VIEW</span><span class="chevron">⌄</span>
+              </button>
+            </div>
+            <div class="map-wrap" role="img" aria-label="Illustrated world map showing Santa's route from the North Pole across the globe">
+              <div class="map-gridlines"></div>
+              <svg class="world-map" viewBox="0 0 900 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="stars" width="93" height="73" patternUnits="userSpaceOnUse">
+                    <circle cx="11" cy="14" r="1" fill="#b9d1da" opacity=".58"/>
+                    <circle cx="67" cy="51" r=".8" fill="#b9d1da" opacity=".42"/>
+                    <circle cx="42" cy="30" r=".65" fill="#d9e7ea" opacity=".44"/>
+                  </pattern>
+                  <linearGradient id="land" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#234b54"/>
+                    <stop offset="1" stop-color="#183a48"/>
+                  </linearGradient>
+                  <linearGradient id="route" x1="0" x2="1">
+                    <stop offset="0" stop-color="#f8c56d"/>
+                    <stop offset="1" stop-color="#f58b68"/>
+                  </linearGradient>
+                  <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <rect width="900" height="410" fill="url(#stars)"/>
+                <g class="continents" fill="url(#land)" stroke="#4b7374" stroke-width="1.25" stroke-linejoin="round">
+                  <path d="M75 110l18-20 27-9 12-17 32-6 13 12 23-5 16 13 27 3 19 18-11 13-21 1-13 12-9 21-19 4-6 16-20 11-2 17-17 7-2 21-13 9-11-8-4-26-14-13-7-25-16-9-4-19-20-15-8-14-22-5z"/>
+                  <path d="M213 228l18 5 13 17 17 9 2 17 13 16-3 17 13 19-4 22-12 15-1 25-13 12-11-18-2-26-12-15 2-23-11-19 4-20-14-15z"/>
+                  <path d="M372 91l19-14 17 3 13-12 17 5 13-10 23 7 11 13-7 11-18 2-8 12-20-3-7 15-16 4-8-13-17 1z"/>
+                  <path d="M397 130l16-18 24-5 18 10 16 1 11 16 19 7 11 18-7 18-12 2-7 16-16 6-10 22-14 19-7 27-14 12-12-11-4-24-11-20 4-19-12-18 3-17-12-15z"/>
+                  <path d="M456 86l19-19 24 2 15-10 32 2 23 12 26-2 16 12 26 5 18 17 24 3 10 17-15 12-17-6-9 12-15-4-13 14-22-2-13 11-21-9-16 3-11-13-14 4-12-13-19 1-7-15-18-4-6-16z"/>
+                  <path d="M522 190l17-13 24 6 16 17 9 30-7 21-15 19-9 31-15 22-11-8-3-28-12-18 4-25-11-18z"/>
+                  <path d="M712 260l13-10 17 5 2 14-15 10-17-4z"/>
+                  <path d="M751 304l10-7 8 4-1 12-12 4z"/>
+                  <path d="M331 89l10-4 8 8-7 9-11-3z"/>
+                </g>
+                <g class="city-lights" fill="#f3c776">
+                  <circle cx="493" cy="145" r="2"/><circle cx="478" cy="161" r="1.6"/><circle cx="465" cy="139" r="1.5"/>
+                  <circle cx="575" cy="138" r="2"/><circle cx="552" cy="148" r="1.3"/><circle cx="519" cy="152" r="1.4"/>
+                  <circle cx="458" cy="207" r="1.6"/><circle cx="441" cy="188" r="1.5"/><circle cx="465" cy="220" r="1.4"/>
+                  <circle cx="143" cy="142" r="1.5"/><circle cx="165" cy="162" r="1.3"/><circle cx="156" cy="119" r="1.4"/>
+                </g>
+                <path class="route-dash" d="M421 61 C438 87 452 94 476 112 S523 120 551 142 S596 156 620 176 S668 183 699 205" fill="none" stroke="#89a4a7" stroke-width="1.5" stroke-dasharray="3 7" opacity=".5"/>
+                <path class="route-progress" id="route-progress" d="M421 61 C438 87 452 94 476 112 S523 120 551 142 S596 156 620 176 S668 183 699 205" fill="none" stroke="url(#route)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0 1000"/>
+                <g class="map-labels">
+                  <text x="382" y="46">NORTH POLE</text><text x="500" y="179">ASIA</text><text x="419" y="255">AFRICA</text>
+                  <text x="114" y="209">NORTH AMERICA</text><text x="229" y="329">SOUTH AMERICA</text><text x="583" y="342">AUSTRALIA</text>
+                </g>
+                <g class="santa-marker" id="santa-marker" transform="translate(421 61)">
+                  <circle class="marker-halo" r="18"/><circle class="marker-ring" r="11"/>
+                  <text x="0" y="4.3" text-anchor="middle" font-size="12">🎅</text>
+                </g>
+                <g class="stop-marker" transform="translate(476 112)"><circle r="3.5"/><text x="-10" y="-10">REYKJAVÍK</text></g>
+                <g class="stop-marker" transform="translate(551 142)"><circle r="3.5"/><text x="9" y="-10">MOSCOW</text></g>
+                <g class="stop-marker" transform="translate(620 176)"><circle r="3.5"/><text x="9" y="-10">TOKYO</text></g>
+                <g class="stop-marker" transform="translate(699 205)"><circle r="3.5"/><text x="8" y="17">SYDNEY</text></g>
+              </svg>
+              <div class="map-coordinates"><span>✦ &nbsp; NORTH POLE</span><span>66° 33′ N &nbsp; · &nbsp; 25° 51′ E</span></div>
+              <div class="map-zoom" aria-hidden="true"><span>+</span><span>−</span></div>
+            </div>
+            <div class="map-footer">
+              <div class="flight-state"><span class="state-icon">✈</span><span><b id="flight-state">In the air</b><small id="flight-detail">Cruising at 1,800 mph</small></span></div>
+              <div class="map-controls">
+                <button class="control-button" id="play-button" type="button" aria-label="Pause flight simulation"><span id="play-icon">Ⅱ</span></button>
+                <button class="next-button" id="next-stop" type="button">Next stop <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-column">
+            <article class="location-card">
+              <div class="location-heading"><span class="heading-icon">⌖</span><span class="card-kicker">CURRENT LOCATION</span><span class="pulse-dot"></span></div>
+              <p class="location-name" id="location-name">North Pole</p>
+              <p class="location-region" id="location-region">Arctic Circle · 90° 00′ N</p>
+              <div class="location-weather"><span class="weather-icon">❄</span><span><b>−28°</b><small>Clear skies</small></span><span class="weather-divider"></span><span><b>Wind</b><small>NE · 4 mph</small></span></div>
+            </article>
+            <article class="stats-card">
+              <div class="stats-heading"><span class="card-kicker">THE BIG NUMBERS</span><span class="sparkle">✧</span></div>
+              <div class="stat-row"><span class="stat-icon gift-icon">▣</span><span class="stat-label">Gifts delivered</span><b class="stat-value" id="gift-count">0</b></div>
+              <div class="stat-row"><span class="stat-icon home-icon">⌂</span><span class="stat-label">Homes visited</span><b class="stat-value" id="home-count">0</b></div>
+              <div class="stat-row"><span class="stat-icon cookie-icon">◉</span><span class="stat-label">Cookies enjoyed</span><b class="stat-value" id="cookie-count">0</b></div>
+              <div class="stats-note"><span>✦</span> Powered by a little Christmas magic</div>
+            </article>
+            <article class="next-card">
+              <div class="next-card-top"><span class="card-kicker">UP NEXT</span><span class="next-time">IN <b id="eta">02:14</b></span></div>
+              <div class="next-destination"><span class="destination-flag" id="destination-flag">🇮🇸</span><span><b id="next-city">Reykjavík</b><small id="next-country">Iceland</small></span><span class="destination-arrow">↗</span></div>
+            </article>
+          </aside>
+        </section>
+
+        <section class="journey-section" id="journey">
+          <div class="journey-heading">
+            <div><p class="card-kicker">AROUND THE WORLD</p><h2>The journey so far</h2></div>
+            <span class="journey-count"><span class="tiny-live"></span><span id="stops-count">0 of 5 stops</span></span>
+          </div>
+          <div class="journey-track" id="journey-track">
+            <article class="stop-card current-stop" data-stop="0"><span class="stop-status">CURRENT</span><div class="stop-emoji">🎄</div><h3>North Pole</h3><p>Santa's Workshop</p><div class="stop-card-bottom"><span>Just now</span><span class="stop-check">✦</span></div></article>
+            <article class="stop-card" data-stop="1"><span class="stop-status">UP NEXT</span><div class="stop-emoji">🇮🇸</div><h3>Reykjavík</h3><p>Iceland</p><div class="stop-card-bottom"><span>Coming up</span><span class="stop-check">○</span></div></article>
+            <article class="stop-card" data-stop="2"><span class="stop-status">ON THE ROUTE</span><div class="stop-emoji">🇷🇺</div><h3>Moscow</h3><p>Russia</p><div class="stop-card-bottom"><span>On the way</span><span class="stop-check">○</span></div></article>
+            <article class="stop-card" data-stop="3"><span class="stop-status">ON THE ROUTE</span><div class="stop-emoji">🇯🇵</div><h3>Tokyo</h3><p>Japan</p><div class="stop-card-bottom"><span>On the way</span><span class="stop-check">○</span></div></article>
+            <article class="stop-card" data-stop="4"><span class="stop-status">ON THE ROUTE</span><div class="stop-emoji">🇦🇺</div><h3>Sydney</h3><p>Australia</p><div class="stop-card-bottom"><span>On the way</span><span class="stop-check">○</span></div></article>
+          </div>
+        </section>
+      </main>
+      <footer id="about"><a class="footer-brand" href="#">✳ NORTHSTAR</a><span>Made for the magic of Christmas Eve.</span><span>© 2026 Northstar Flight Command</span></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
