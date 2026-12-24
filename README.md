@@ -1,8 +1,14 @@
 # Northstar Santa Tracker
 
-A responsive, self-contained Christmas Eve tracker with an illustrated route map and interactive flight controls.
+A responsive Christmas route simulation with an illustrated world map, a live solar day/night overlay, and an optional browser-only location estimate.
 
-The map uses country boundaries from [Natural Earth](https://www.naturalearthdata.com/) (1:110m scale). The optional location estimate stays in your browser and estimates arrival along the simulated route.
+The route includes 173 country and territory entries, based on December 25 public-holiday listings plus selected places where Christmas is widely observed. Large countries get two city stops. The sleigh moves automatically through the route, and estimated gift totals increase at nighttime stops. Solar day/night and local solar time are calculated from each stop's coordinates and the current UTC time. Route speed and deliveries are a playful simulation, not live Santa telemetry or verified delivery data.
+
+## Data sources and attribution
+
+- Christmas public-holiday coverage is derived from [`date-holidays`](https://github.com/commenthol/date-holidays), whose holiday data is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The source data's country-level holiday rules cite their underlying references.
+- Country names and flags are based on [`mledoze/countries`](https://github.com/mledoze/countries), available under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- Estimated country populations, city coordinates, and map boundaries use [Natural Earth](https://www.naturalearthdata.com/) data (public domain).
 
 ## Run locally
 

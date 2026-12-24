@@ -59,15 +59,17 @@ h1 em { font-family: Georgia, serif; color: var(--gold); font-weight: 400; }
 .mode-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 .chevron { font-size: 13px; margin-left: 3px; }
 .map-wrap { position: relative; overflow: hidden; height: clamp(265px, 29vw, 370px); background: #102a39; }
-.map-wrap.night-view { background: #0b1c29; }
-.map-wrap.night-view .world-map image { filter: brightness(.76) saturate(.8); }
+.map-wrap.night-layer-off .night-shade { display: none; }
 .map-gridlines { position: absolute; inset: 0; opacity: .16; background: linear-gradient(rgba(139,174,183,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(139,174,183,.2) 1px, transparent 1px); background-size: 10% 20%; mask-image: linear-gradient(transparent, black 15%, black 85%, transparent); }
 .world-map { position: absolute; width: 100%; height: 100%; inset: 0; }
-.route-progress { transition: stroke-dasharray .7s ease; }
+.night-shade { fill: #061423; fill-opacity: .55; pointer-events: none; }
+.route-progress { transition: d .7s ease; }
 .santa-marker { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
 .marker-halo { fill: #f2b968; opacity: .14; animation: marker-pulse 2s ease-out infinite; }
 .marker-ring { fill: #f0b968; stroke: #f9d99d; stroke-width: 1; }
 .stop-marker circle { fill: #f0be73; stroke: #183541; stroke-width: 1.5; }
+.stop-marker.night-marker circle { fill: #87c4dc; }
+.stop-marker.current-map-stop circle { fill: #ffcf7e; stroke: #fff0c7; stroke-width: 2; }
 .stop-marker text { fill: #e2e4d8; font: 6px "DM Sans", sans-serif; letter-spacing: .65px; paint-order: stroke; stroke: #102a39; stroke-width: 2px; stroke-linejoin: round; }
 .map-coordinates { position: absolute; bottom: 13px; left: 17px; right: 17px; display: flex; justify-content: space-between; color: #829da5; font-size: 8px; letter-spacing: .8px; }
 .map-coordinates span:first-child { color: #e0c58f; }
@@ -109,6 +111,8 @@ h1 em { font-family: Georgia, serif; color: var(--gold); font-weight: 400; }
 .location-region { color: var(--muted); font-size: 9px; margin-bottom: 13px; }
 .location-weather { border-top: 1px solid var(--line); padding-top: 10px; display: flex; align-items: center; gap: 9px; }
 .weather-icon { color: #b8d7e0; font-size: 15px; }
+.night-icon { color: #9dc8db; font-size: 15px; }
+.day-icon { color: #efbe6b; font-size: 15px; }
 .location-weather b, .location-weather small { display: block; }
 .location-weather b { font-size: 10px; font-weight: 600; }
 .location-weather small { margin-top: 3px; color: var(--muted); font-size: 8px; white-space: nowrap; }
@@ -144,6 +148,9 @@ h1 em { font-family: Georgia, serif; color: var(--gold); font-weight: 400; }
 .stop-card { position: relative; min-width: 0; padding: 13px 14px 12px; background: rgba(12,32,48,.75); border: 1px solid var(--line); border-radius: 7px; scroll-snap-align: start; }
 .stop-card.current-stop { border-color: rgba(244,189,107,.42); background: linear-gradient(145deg, rgba(43,54,53,.72), rgba(12,32,48,.85)); }
 .stop-status { color: #879ca4; font-size: 7px; letter-spacing: 1px; }
+.stop-meta { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.day-status { color: #a6b5b4; font-size: 7px; letter-spacing: .3px; white-space: nowrap; }
+.day-status.is-night { color: #a6d9e8; }
 .current-stop .stop-status { color: var(--gold); }
 .stop-emoji { width: 30px; height: 30px; margin: 10px 0 7px; display: grid; place-items: center; background: #173442; border: 1px solid rgba(170,195,196,.12); border-radius: 50%; font-size: 15px; position: relative; z-index: 1; }
 .current-stop .stop-emoji { background: #483f32; border-color: rgba(244,189,107,.35); }
